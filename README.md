@@ -1,23 +1,45 @@
 # ADEL AI Browser
 
-متصفح أندرويد عربي بواجهة RTL، خفيف وقابل للتوسع لإضافة ميزات الذكاء الاصطناعي.
+متصفح ADEL AI بإصدارين مستقلين: Android وWindows، بواجهة عربية وتصميم داكن أنيق.
 
-## النسخة التأسيسية
-- تصفح المواقع عبر Android WebView.
-- إدخال عنوان موقع أو البحث مباشرة.
-- أزرار رجوع وتقدم وتحديث ورئيسية.
-- واجهة عربية من اليمين إلى اليسار.
-- لا يحتاج إلى API أو اشتراك مدفوع.
+## الهوية البصرية
+- Midnight Ink: #0F0F1E
+- Coral: #F08C5E
+- Warm Cream: #F7F3E9
 
-## متطلبات البناء
-Android Studio حديث، JDK 17، Android SDK 35.
+## Android
+- المسار: `app/`
+- Kotlin + Android WebView.
+- واجهة عربية RTL، شريط عنوان، بحث، رجوع، تقدم، تحديث، ورئيسية.
+- لا يحتاج إلى API أو اشتراك.
+- الحد الأدنى Android 6.0 (API 23)، وAndroid SDK 35 للبناء.
 
-## البناء
-افتح المشروع في Android Studio، انتظر مزامنة Gradle، ثم اختر Build > Build APK(s).
+## Windows
+- المسار: `windows/ADEL.AI.Browser/`
+- .NET 8 WPF + Microsoft Edge WebView2.
+- واجهة سطح مكتب عربية، شريط عنوان، بحث، وأدوات التنقل.
+- يحتاج Windows x64 وMicrosoft Edge WebView2 Runtime.
+
+## الحصول على ملفات التثبيت
+كل Push إلى الفرع `main` يشغّل GitHub Actions لبناء:
+- Android Debug APK.
+- Windows x64 ZIP.
+
+بعد نجاح البناء، افتح تبويب Actions في GitHub، ثم افتح أحدث تشغيل ناجح ونزّل الملف من قسم Artifacts. هذه ملفات تجريبية وليست إصدارات موقعة للنشر العام.
+
+## البناء محليًا
+### Android
+افتح المشروع في Android Studio مع JDK 17 وAndroid SDK 35، ثم نفّذ `gradle assembleDebug`.
+
+### Windows
+ثبّت .NET 8 SDK، ثم نفّذ:
+```powershell
+dotnet publish windows/ADEL.AI.Browser/ADEL.AI.Browser.csproj -c Release -r win-x64 --self-contained true
+```
 
 ## خارطة الطريق
-1. اختبار أساس المتصفح على أندرويد.
+1. التحقق من البناء والتثبيت على أجهزة فعلية.
 2. التبويبات والإشارات المرجعية والسجل.
-3. وضع الخصوصية والتنزيلات.
-4. مساعد ذكي مجاني أو محلي بعد اختبار توافق الجهاز.
-5. تحسين الأداء والأمان وإصدار APK.
+3. الخصوصية والتنزيلات.
+4. مساعد ذكي اختياري مجاني أو محلي بعد اختبار توافق الأجهزة.
+5. اختبارات الأمان والأداء وإصدار مستقر.
